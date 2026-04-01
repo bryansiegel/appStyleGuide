@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CCSD Application Style Guide</title>
+
+  <!-- Google Fonts: Roboto (body) + Montserrat (accent) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6.5 — same CDN used by ccsd.net -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ─────────────────────────────────────────────
+       CCSD COLOR TOKENS  (matches ccsd.net :root)
+    ───────────────────────────────────────────── */
+    :root {
+      --primary-color:   #2D5B96;
+      --secondary-color: #002B49;
+      --tertiary-color:  #F1AF1C;
+
+      /* page accent found in inline CSS on ccsd.net */
+      --blue-accent:     #004E92;
+      --blue-light:      #f0f5f9;
+      --cream:           #fdfbd5;
+      --text-dark:       #333;
+      --text-light:      #cecece;
+      --border-color:    #ddd;
+
+      /* numbered badge colors from ccsd.net CSS */
+      --badge-red:    #ca0d1d;
+      --badge-orange: #ff944f;
+      --badge-blue:   #0471bf;
+      --badge-green:  #449a73;
+
+      --main-font:   'Roboto', sans-serif;
+      --accent-font: 'Montserrat', sans-serif;
+    }
+
+    /* ─────────────────────────────────────────────
+       RESET
+    ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--main-font); font-size: 16px; color: var(--text-dark); background: #fff; line-height: 1.75; }
+    img { display: block; max-width: 100%; }
+    a { color: var(--primary-color); text-decoration: none; }
+    a:hover { text-decoration: underline; color: var(--secondary-color); }
+    ul { list-style: none; padding: 0; margin: 0; }
+
+    /* ─────────────────────────────────────────────
+       LAYOUT HELPERS
+    ───────────────────────────────────────────── */
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 25px;
+    }
+
+    .sg-section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .sg-section--shaded { background: var(--blue-light); }
+
+    .sg-section h2.sg-title {
+      font-family: var(--accent-font);
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--secondary-color);
+      margin-bottom: 6px;
+    }
+
+    .sg-section p.sg-desc {
+      font-size: 0.95em;
+      color: #555;
+      margin-bottom: 32px;
+      max-width: 680px;
+    }
+
+    .row { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; margin-bottom: 20px; }
+    .col { flex: 1; min-width: 220px; }
+
+    .sg-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 10px;
+    }
+
+    /* ─────────────────────────────────────────────
+       ░░  CCSD HEADER  ░░
+       Mirrors ccsd.net/about desktop layout:
+       header--holder = primary-color bg
+       header--right--column = utility nav (white text)
+    ───────────────────────────────────────────── */
+    .fsHeader {
+      position: sticky;
+      top: 0;
+      z-index: 400;
+      width: 100%;
+    }
+
+    /* header--holder: primary blue on desktop */
+    .header--holder {
+      background: var(--primary-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 41px 15px 41px;
+    }
+
+    /* Logo */
+    .header--logo a {
+      display: block;
+    }
+    .header--logo img {
+      width: 220px;
+      height: 90px;
+      object-fit: contain;
+    }
+
+    /* Right column: utility nav */
+    .header--right--column {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Utility nav links — white, uppercase, letter-spaced (from theme CSS) */
+    .header--utility--nav .fsNavLevel1 {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .header--utility--nav .fsNavLevel1 li a {
+      position: relative;
+      padding: 5.5px 14px;
+      display: block;
+      font-family: var(--main-font);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 24px;
+      letter-spacing: 3px;
+      color: #fff;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all .3s;
+      /* border: 1px solid rgba(255,255,255,.35); */
+      /* border-radius: 3px; */
+    }
+
+    .header--utility--nav .fsNavLevel1 li a:hover {
+      color: #fff;
+      background: rgba(255,255,255,.15);
+      text-decoration: none;
+    }
+
+    /* Icon before utility links */
+    .header--utility--nav .fsNavLevel1 li.icon-school a::before  { content: "\f19c"; font-family: "Font Awesome 6 Free"; font-weight: 900; margin-right: 6px; }
+    .header--utility--nav .fsNavLevel1 li.icon-parent a::before  { content: "\f0c0"; font-family: "Font Awesome 6 Free"; font-weight: 900; margin-right: 6px; }
+    .header--utility--nav .fsNavLevel1 li.icon-reading a::before { content: "\f02d"; font-family: "Font Awesome 6 Free"; font-weight: 900; margin-right: 6px; }
+
+    /* ─────────────────────────────────────────────
+       ░░  MAIN NAV (fsMenu)  ░░
+       White background bar below the header.
+       top: 97px matches the theme CSS.
+    ───────────────────────────────────────────── */
+    .fsMenu-bar {
+      background: #fff;
+      width: 100%;
+      border-bottom: 1px solid #e0e0e0;
+      box-shadow: 0 2px 4px rgba(0,0,0,.08);
+    }
+
+    .nav-main-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 35px;
+      display: flex;
+      align-items: stretch;
+    }
+
+    .nav-main-inner > ul {
+      display: flex;
+      align-items: stretch;
+    }
+
+    /* Nav items */
+    .nav-main-inner > ul > li {
+      position: relative;
+    }
+
+    .nav-main-inner > ul > li > a,
+    .nav-main-inner > ul > li > button {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 14px 14px;
+      font-family: var(--main-font);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--secondary-color);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+      transition: color .2s, border-color .2s;
+    }
+
+    .nav-main-inner > ul > li > a:hover,
+    .nav-main-inner > ul > li > button:hover,
+    .nav-main-inner > ul > li.active > a,
+    .nav-main-inner > ul > li.active > button {
+      color: var(--primary-color);
+      border-bottom-color: var(--tertiary-color);
+      text-decoration: none;
+    }
+
+    .nav-main-inner > ul > li > button .fa-chevron-down {
+      font-size: 9px;
+      opacity: .6;
+      transition: transform .2s;
+    }
+
+    .nav-main-inner > ul > li:hover > button .fa-chevron-down {
+      transform: rotate(180deg);
+    }
+
+    /* Dropdown panel */
+    .fsNavPageInfo {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 210px;
+      background: var(--secondary-color);
+      border-top: 3px solid var(--tertiary-color);
+      z-index: 300;
+      box-shadow: 0 4px 12px rgba(0,0,0,.2);
+    }
+
+    .nav-main-inner > ul > li:hover .fsNavPageInfo {
+      display: block;
+    }
+
+    .fsNavPageInfo .fsNavLevel2 {
+      padding: 8px 0;
+    }
+
+    .fsNavPageInfo .fsNavLevel2 li a {
+      display: block;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 400;
+      color: rgba(255,255,255,.85);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      transition: background .2s, color .2s;
+    }
+
+    .fsNavPageInfo .fsNavLevel2 li a:hover {
+      background: rgba(255,255,255,.1);
+      color: #fff;
+      text-decoration: none;
+    }
+
+    /* ─────────────────────────────────────────────
+       STYLE GUIDE TOC BAR
+    ───────────────────────────────────────────── */
+    .sg-toc {
+      background: var(--secondary-color);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .sg-toc-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 8px 25px;
+      display: flex;
+      gap: 2px;
+    }
+    .sg-toc a {
+      display: inline-block;
+      padding: 5px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.65);
+      border-radius: 3px;
+      transition: background .2s, color .2s;
+    }
+    .sg-toc a:hover { background: rgba(255,255,255,.1); color: #fff; text-decoration: none; }
+
+    /* ─────────────────────────────────────────────
+       ░░  INTRO HERO  ░░
+       Mirrors the page header block on ccsd.net/about
+    ───────────────────────────────────────────── */
+    .page-title-bar {
+      padding: 10px 25px 0;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-title-bar h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--secondary-color);
+      padding-bottom: 10px;
+      border-bottom: 1px solid lightgrey;
+      margin-bottom: 0;
+      font-family: var(--main-font);
+    }
+
+    .two-col-intro {
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+    }
+    .two-col-intro__main { flex: 2; }
+    .two-col-intro__side { flex: 1; }
+
+    .two-col-intro__main h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--secondary-color);
+      margin-bottom: 16px;
+      font-family: var(--main-font);
+    }
+
+    .two-col-intro__main p {
+      font-size: 0.95em;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+      line-height: 1.75;
+    }
+
+    .img-border-radius img, .img-border-radius-about img {
+      border-radius: 8px;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Image placeholder for dev */
+    .img-ph {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary-color) 0%, #3a7bd5 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,.4);
+      font-size: 0.85rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    /* ─────────────────────────────────────────────
+       ░░  MISSION BOX  ░░
+       From About page: inline style on ccsd.net
+       background-color: #0d3a5d; color: white; padding: 20px; text-align:center; border-radius: 5px;
+    ───────────────────────────────────────────── */
+    .mission-box {
+      background-color: #0d3a5d;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0,0,0,.1);
+    }
+    .mission-box h2 { color: white; font-size: 1.5rem; margin-bottom: 10px; }
+    .mission-box p  { font-size: 0.95em; opacity: .9; }
+
+    /* ─────────────────────────────────────────────
+       ░░  HORIZONTAL TAB NAV  ░░
+       Used on ccsd.net/parents for Tools / Support / Programs / Resources
+    ───────────────────────────────────────────── */
+    .nav.section-tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 2px solid var(--border-color);
+      margin-bottom: 28px;
+    }
+    .nav.section-tabs a {
+      padding: 10px 22px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      text-decoration: none;
+      transition: color .2s, border-color .2s;
+    }
+    .nav.section-tabs a:hover,
+    .nav.section-tabs a.active {
+      color: var(--primary-color);
+      border-bottom-color: var(--tertiary-color);
+      text-decoration: none;
+    }
+
+    /* ─────────────────────────────────────────────
+       ░░  BUTTONS  ░░
+       All styles pulled directly from ccsd.net main.css
+       border-radius: 60px; letter-spacing: 2px; font-size: 12px; text-transform: uppercase
+    ───────────────────────────────────────────── */
+    .button-0 {
+      display: inline-block;
+      margin-bottom: 10px;
+      position: relative;
+      padding: 12px 24px;
+      border: 1px solid #f0f5f9 !important;
+      background: #f0f5f9;
+      color: #262626;
+      font-family: var(--main-font);
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 1.83;
+      letter-spacing: 2px;
+      text-decoration: none;
+      text-transform: uppercase;
+      text-align: center;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: .3s all;
+    }
+    .button-0:hover { border-color: #e0e8ef !important; background: #e0e8ef; color: #262626; text-decoration: none; }
+
+    .button-1 {
+      display: inline-block;
+      margin-bottom: 10px;
+      position: relative;
+      padding: 12px 24px;
+      border: 1px solid var(--primary-color) !important;
+      background: var(--primary-color);
+      color: #fff;
+      font-family: var(--main-font);
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 1.83;
+      letter-spacing: 2px;
+      text-decoration: none;
+      text-transform: uppercase;
+      text-align: center;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: .3s all;
+    }
+    .button-1:hover { border-color: var(--primary-color) !important; background: #fff; color: var(--primary-color); text-decoration: none; }
+
+    .button-2 {
+      display: inline-block;
+      margin-bottom: 10px;
+      position: relative;
+      padding: 12px 24px;
+      border: 1px solid var(--primary-color) !important;
+      background: rgba(0,0,0,0);
+      color: var(--primary-color);
+      font-family: var(--main-font);
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 1.83;
+      letter-spacing: 2px;
+      text-decoration: none;
+      text-transform: uppercase;
+      text-align: center;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: .3s all;
+    }
+    .button-2:hover { background: var(--primary-color); color: #fff; text-decoration: none; }
+
+    .button-3 {
+      display: inline-block;
+      margin-bottom: 10px;
+      position: relative;
+      padding: 12px 24px;
+      border: 1px solid #171717 !important;
+      background: #171717;
+      color: #fff;
+      font-family: var(--main-font);
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 1.83;
+      letter-spacing: 2px;
+      text-decoration: none;
+      text-transform: uppercase;
+      text-align: center;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: .3s all;
+    }
+    .button-3:hover { background: #fff; color: #171717; text-decoration: none; }
+
+    .button-4 {
+      display: inline-block;
+      margin-bottom: 10px;
+      position: relative;
+      padding: 12px 24px;
+      border: 1px solid #171717 !important;
+      background: rgba(0,0,0,0);
+      color: #171717;
+      font-family: var(--main-font);
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 1.83;
+      letter-spacing: 2px;
+      text-decoration: none;
+      text-transform: uppercase;
+      text-align: center;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: .3s all;
+    }
+    .button-4:hover { background: #171717; color: #fff; text-decoration: none; }
+
+    .button-5 {
+      display: inline-block;
+      margin-bottom: 10px;
+      position: relative;
+      padding: 12px 24px;
+      border: 1px solid var(--secondary-color) !important;
+      background: var(--secondary-color);
+      color: #fff;
+      font-family: var(--main-font);
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 1.83;
+      letter-spacing: 2px;
+      text-decoration: none;
+      text-transform: uppercase;
+      text-align: center;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: .3s all;
+    }
+    .button-5:hover { background: #fff; color: #262626; text-decoration: none; }
+
+    .button-6 {
+      display: inline-block;
+      margin-bottom: 10px;
+      position: relative;
+      padding: 12px 24px;
+      border: 1px solid var(--secondary-color) !important;
+      background: rgba(0,0,0,0);
+      color: #262626;
+      font-family: var(--main-font);
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 1.83;
+      letter-spacing: 2px;
+      text-decoration: none;
+      text-transform: uppercase;
+      text-align: center;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: .3s all;
+    }
+    .button-6:hover { background: var(--secondary-color); color: #fff; text-decoration: none; }
+
+    .button-7 {
+      display: inline-block;
+      margin-bottom: 10px;
+      position: relative;
+      padding: 12px 24px;
+      border: 1px solid #f1af1c !important;
+      background: #f1af1c;
+      color: var(--secondary-color);
+      font-family: var(--main-font);
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 1.83;
+      letter-spacing: 2px;
+      text-decoration: none;
+      text-transform: uppercase;
+      text-align: center;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: .3s all;
+    }
+    .button-7:hover { background: #fff; color: var(--secondary-color); text-decoration: none; }
+
+    /* fsStyleDefaultButton override used in Newsroom */
+    .fsStyleDefaultButton {
+      background: #2d5b96 !important;
+      color: white !important;
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      font-family: var(--main-font);
+    }
+    .fsStyleDefaultButton:hover { background: #1e4070 !important; color: white !important; text-decoration: none; }
+
+    /* ─────────────────────────────────────────────
+       ░░  CARDS  ░░
+       .job-card and .light-blue-card from ccsd.net CSS
+    ───────────────────────────────────────────── */
+
+    /* card grid helpers */
+    .three-col { display: flex; flex-wrap: wrap; gap: 0; }
+    .three-col > * { flex: 1; min-width: 240px; }
+
+    .four-col  { display: flex; flex-wrap: wrap; gap: 0; }
+    .four-col > * { flex: 1; min-width: 200px; }
+
+    /* job-card — exact values from ccsd.net CSS */
+    .job-card {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between;
+      background-color: #f0f5f9;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0,0,0,.1);
+      margin: 10px;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .job-card h4 {
+      font-size: 20px;
+      color: var(--secondary-color);
+      margin-bottom: 10px;
+    }
+
+    .job-card p { font-size: 0.95em; color: var(--text-dark); margin-bottom: 16px; }
+
+    .job-card-btn { margin-top: auto !important; }
+
+    .lg-card    { min-height: 315px; }
+    .lger-card  { min-height: 350px; }
+    .lg-4-card  { min-height: 400px; }
+    .sm-card    { min-height: 250px; }
+
+    /* light-blue-card — exact values from ccsd.net CSS */
+    .light-blue-card {
+      text-align: center;
+      font-weight: bold;
+      background-color: #f0f5f9 !important;
+      border-radius: 5px;
+      padding-top: 30px;
+      padding-bottom: 30px;
+      box-shadow: 0 2px 2px rgba(211,211,211,.5);
+      min-height: 500px;
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+
+    .light-blue-card h4 {
+      font-size: 20px !important;
+      padding-top: 30px !important;
+      border-bottom: 1px dotted lightgrey;
+      color: #012c4b !important;
+    }
+
+    .light-blue-card p { font-size: 0.95em; color: var(--text-dark); padding: 12px 0; }
+
+    /* ─────────────────────────────────────────────
+       ░░  NUMBER BADGES  ░░
+       From ccsd.net .number-title CSS
+    ───────────────────────────────────────────── */
+    .number-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #2d5b96;
+    }
+
+    .badge-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 600;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .badge-red    { background-color: #ca0d1d; }
+    .badge-orange { background-color: #ff944f; }
+    .badge-blue   { background-color: #0471bf; }
+    .badge-green  { background-color: #449a73; }
+
+    /* ─────────────────────────────────────────────
+       ░░  LEFT YELLOW LINE  ░░
+       From ccsd.net .left-yellow CSS
+    ───────────────────────────────────────────── */
+    .left-yellow {
+      border-left: 4px solid #f1af1c;
+      padding-left: 16px;
+      padding-right: 15px;
+    }
+
+    /* ─────────────────────────────────────────────
+       ░░  SOCIAL MEDIA ICONS  ░░
+       Exact values from ccsd.net CSS
+    ───────────────────────────────────────────── */
+    .facebook-icon,
+    .instagram-icon,
+    .x-icon,
+    .linkedin-icon,
+    .youtube-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background-color: #002b49;
+      color: #ffffff;
+      font-size: 16px;
+      border-radius: 50%;
+      text-decoration: none;
+      transition: background .2s;
+    }
+    .facebook-icon:hover  { background-color: #1877F2; color: #fff; text-decoration: none; }
+    .instagram-icon:hover { background-color: #E1306C; color: #fff; text-decoration: none; }
+    .x-icon:hover         { background-color: #000;    color: #fff; text-decoration: none; }
+    .linkedin-icon:hover  { background-color: #0A66C2; color: #fff; text-decoration: none; }
+    .youtube-icon:hover   { background-color: #FF0000; color: #fff; text-decoration: none; }
+
+    /* ─────────────────────────────────────────────
+       ░░  TIMELINE  ░░
+       Exact CSS from ccsd.net cybersecurity timeline
+    ───────────────────────────────────────────── */
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+
+    .timeline::after {
+      content: '';
+      position: absolute;
+      width: 6px;
+      background-color: #004E92;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -3px;
+    }
+
+    .timeline-item {
+      padding: 20px 40px;
+      position: relative;
+      background-color: #fff;
+      border-radius: 6px;
+      box-shadow: 0 2px 5px rgba(0,0,0,.1);
+      width: 45%;
+    }
+
+    .timeline-item.left  { left: 5%; }
+    .timeline-item.right { left: 50%; }
+
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: #004E92;
+      border: 4px solid #fff;
+      top: 20px;
+      border-radius: 50%;
+      z-index: 1;
+    }
+
+    .timeline-item.left::after  { right: -10px; }
+    .timeline-item.right::after { left: -10px; }
+
+    .timeline-item h3 {
+      margin: 0;
+      font-size: 1.2em;
+      color: #004E92;
+    }
+
+    .timeline-item p {
+      margin: 10px 0 0;
+      font-size: 0.95em;
+      color: #333;
+    }
+
+    .timeline-item i {
+      font-size: 1.5em;
+      color: #004E92;
+      margin-right: 10px;
+    }
+
+    /* ─────────────────────────────────────────────
+       ░░  FORM ELEMENTS  ░░
+    ───────────────────────────────────────────── */
+    .form-group { margin-bottom: 18px; }
+
+    label.form-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--secondary-color);
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="search"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 14px;
+      font-family: var(--main-font);
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(45,91,150,.12);
+    }
+
+    textarea { min-height: 90px; resize: vertical; }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .check-row input { width: auto; accent-color: var(--primary-color); }
+
+    /* Search bar */
+    .search-wrap { position: relative; }
+    .search-wrap input { padding-right: 48px; border-radius: 60px; }
+    .search-wrap .search-btn {
+      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      background: var(--primary-color); border: none; border-radius: 60px;
+      width: 34px; height: 34px; color: #fff; cursor: pointer; font-size: 14px;
+    }
+
+    /* ─────────────────────────────────────────────
+       ░░  ACCORDION  ░░
+    ───────────────────────────────────────────── */
+    .fsPanelIconBefore.fsAccordion .fsPanel > header h2 {
+      font-family: var(--main-font);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+
+    .accordion-wrap { border: 1px solid var(--border-color); border-radius: 5px; overflow: hidden; }
+
+    .accordion-item + .accordion-item { border-top: 1px solid var(--border-color); }
+
+    .accordion-trigger {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 14px 18px;
+      background: #fff;
+      border: none;
+      cursor: pointer;
+      font-family: var(--main-font);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      text-align: left;
+      transition: background .2s;
+    }
+
+    .accordion-trigger:hover { background: var(--blue-light); }
+    .accordion-trigger i { transition: transform .2s; font-size: 12px; }
+
+    .accordion-item.open .accordion-trigger { background: var(--blue-light); }
+    .accordion-item.open .accordion-trigger i { transform: rotate(180deg); }
+
+    .accordion-body {
+      display: none;
+      padding: 14px 18px;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      border-top: 1px solid var(--blue-light);
+      background: #fff;
+    }
+
+    .accordion-item.open .accordion-body { display: block; }
+
+    /* ─────────────────────────────────────────────
+       ░░  COLOR SWATCHES  ░░
+    ───────────────────────────────────────────── */
+    .swatch-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .swatch {
+      width: 140px;
+      border-radius: 5px;
+      overflow: hidden;
+      box-shadow: 0 2px 5px rgba(0,0,0,.1);
+      border: 1px solid rgba(0,0,0,.06);
+    }
+
+    .swatch__color { height: 72px; }
+
+    .swatch__info { padding: 8px 10px; background: #fff; }
+
+    .swatch__name { font-size: 0.78rem; font-weight: 700; display: block; color: #222; }
+    .swatch__hex  { font-size: 0.7rem; font-family: monospace; color: #666; }
+
+    /* ─────────────────────────────────────────────
+       ░░  TYPOGRAPHY DISPLAY  ░░
+    ───────────────────────────────────────────── */
+    .type-row { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px dashed var(--border-color); }
+    .type-meta { font-size: 0.7rem; font-family: monospace; color: #999; margin-bottom: 4px; }
+
+    /* ─────────────────────────────────────────────
+       ░░  IMAGES  ░░
+    ───────────────────────────────────────────── */
+    .img-grid { display: flex; gap: 16px; flex-wrap: wrap; }
+    .img-grid figure { flex: 1; min-width: 180px; }
+    .img-grid figcaption { font-size: 0.75rem; color: #777; margin-top: 6px; font-style: italic; }
+
+    /* ─────────────────────────────────────────────
+       ░░  FOOTER  ░░
+       background: var(--secondary-color, #002b49)
+       radial gradient overlay from ccsd.net
+    ───────────────────────────────────────────── */
+    .fsFooter {
+      background: var(--secondary-color);
+      color: #fff;
+      padding: 50px 20px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fsFooter::before {
+      content: '';
+      position: absolute;
+      width: 880px;
+      height: 880px;
+      background: radial-gradient(50% 50% at 50% 50%, #2d5b96 0%, #4a709f 100%);
+      filter: blur(250px);
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: .5;
+      pointer-events: none;
+    }
+
+    .fsFooter .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1;
+      text-align: left;
+      padding-bottom: 40px;
+    }
+
+    .footer-logo img { width: 180px; height: auto; margin-bottom: 16px; }
+
+    .footer-address {
+      font-size: 0.9rem;
+      line-height: 1.9;
+      color: rgba(255,255,255,.75);
+    }
+
+    .footer-address a { color: rgba(255,255,255,.75); }
+    .footer-address a:hover { color: #fff; }
+
+    .footer-col { min-width: 140px; }
+
+    .footer-col h3 {
+      font-family: var(--main-font);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--tertiary-color);
+      margin-bottom: 14px;
+    }
+
+    .useful-links li { margin-bottom: 8px; }
+    .useful-links li a { color: #cecece !important; font-size: 14px !important; text-decoration: none; transition: color .2s; }
+    .useful-links li a:hover { color: #fff !important; text-decoration: none; }
+
+    /* Connect & Share social icons */
+    .connect-share { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .footer-utility {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding: 16px 20px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-utility a { color: rgba(255,255,255,.45); font-size: 0.78rem; text-decoration: none; }
+    .footer-utility a:hover { color: rgba(255,255,255,.9); }
+
+    /* ─────────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .header--holder { padding: 15px 20px; }
+      .header--logo img { width: 160px; height: 66px; }
+      .three-col, .four-col { display: block; }
+      .timeline-item { width: 90%; left: 5% !important; }
+      .timeline::after { left: 16px; }
+      .timeline-item::after { left: -6px !important; right: auto !important; }
+      .two-col-intro { flex-direction: column; }
+    }
+
+    @media (max-width: 600px) {
+      .header--utility--nav { display: none; }
+      .nav-main-inner { overflow-x: auto; }
+      .swatch-grid { gap: 10px; }
+      .swatch { width: 120px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       CCSD HEADER — mirrors ccsd.net/about
+  ══════════════════════════════════════════ -->
+  <header class="fsHeader">
+    <!-- header--holder: primary blue background on desktop -->
+    <div class="header--holder">
+
+      <!-- Logo (real CCSD logo from Finalsite CDN) -->
+      <section class="header--logo">
+        <a href="https://www.ccsd.net">
+          <img
+            alt="Clark County School District"
+            src="https://resources.finalsite.net/images/f_auto,q_auto/v1767801228/ccsdnet/r08p1uzjqujbmeyg2a7g/WeAreCCSD_DestinationDistrict_OneLine_Vertical_White.png"
+            width="220"
+            height="90"
+          />
+        </a>
+      </section>
+
+      <!-- Right column: utility nav -->
+      <div class="header--right--column">
+        <section class="header--utility--nav">
+          <nav>
+            <ul class="fsNavLevel1">
+              <li class="icon-school"><a href="/enroll">Enroll</a></li>
+              <li class="icon-parent"><a href="/parents">Parents</a></li>
+              <li class="icon-reading"><a href="/students">Students</a></li>
+            </ul>
+          </nav>
+        </section>
+      </div>
+
+    </div><!-- /.header--holder -->
+  </header>
+
+  <!-- ══════════════════════════════════════════
+       MAIN NAV BAR — white, below header
+  ══════════════════════════════════════════ -->
+  <div class="fsMenu-bar">
+    <div class="nav-main-inner">
+      <ul>
+        <!-- About (with submenu) -->
+        <li class="active">
+          <button>About <i class="fa-solid fa-chevron-down"></i></button>
+          <div class="fsNavPageInfo">
+            <ul class="fsNavLevel2">
+              <li><a href="/about/school-board">Board of School Trustees</a></li>
+              <li><a href="/about/leadership-team">Leadership Team</a></li>
+              <li><a href="/about/superintendent">Superintendent</a></li>
+              <li><a href="/about/newsroom">Newsroom</a></li>
+              <li><a href="/about/open-book">Open Book</a></li>
+              <li><a href="/about/operation-destination-district">Operation Destination District</a></li>
+              <li><a href="/about/podcast">Podcast</a></li>
+              <li><a href="/about/careers">Careers</a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li><a href="/calendars">Calendars</a></li>
+        <li><a href="/directory-all">Directory</a></li>
+        <li><a href="/departments">Departments</a></li>
+        <li><a href="/employees">Employees</a></li>
+
+        <!-- Get Involved (with submenu) -->
+        <li>
+          <button>Get Involved <i class="fa-solid fa-chevron-down"></i></button>
+          <div class="fsNavPageInfo">
+            <ul class="fsNavLevel2">
+              <li><a href="/community/donate-to-schools">Donate To Schools</a></li>
+              <li><a href="/community/partner-with-us">Partner With Us</a></li>
+              <li><a href="/community/volunteer-with-us">Volunteer with us</a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li><a href="/ccsd-infinite-campus">Infinite Campus</a></li>
+        <li><a href="/schools">Schools</a></li>
+        <li><a href="https://transportation.ccsd.net" target="_blank">Transportation</a></li>
+
+        <!-- Zoning (with submenu) -->
+        <li>
+          <button>Zoning <i class="fa-solid fa-chevron-down"></i></button>
+          <div class="fsNavPageInfo">
+            <ul class="fsNavLevel2">
+              <li><a href="https://ccsdgis.maps.arcgis.com/apps/instant/lookup/index.html?appid=ac3342bb04e94edcba39c8efa426e1f4" target="_blank">Zoning Search</a></li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       STYLE GUIDE TABLE OF CONTENTS
+  ══════════════════════════════════════════ -->
+  <nav class="sg-toc">
+    <div class="sg-toc-inner">
+      <a href="#sg-intro">Intro</a>
+      <a href="#sg-colors">Colors</a>
+      <a href="#sg-typography">Typography</a>
+      <a href="#sg-buttons">Buttons</a>
+      <a href="#sg-cards">Cards</a>
+      <a href="#sg-images">Images</a>
+      <a href="#sg-badges">Badges</a>
+      <a href="#sg-social">Social Icons</a>
+      <a href="#sg-timeline">Timeline</a>
+      <a href="#sg-forms">Forms</a>
+      <a href="#sg-accordion">Accordion</a>
+      <a href="#sg-nav-patterns">Nav Patterns</a>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════
+       PAGE TITLE  (mirrors fsPageContent on ccsd.net)
+  ══════════════════════════════════════════ -->
+  <div class="page-title-bar">
+    <div style="padding: 16px 0;">
+      <h1>Application Style Guide</h1>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       INTRO SECTION — mirrors ccsd.net/about two-column layout
+  ══════════════════════════════════════════ -->
+  <section id="sg-intro" class="sg-section">
+    <div class="wrap">
+      <div class="two-col-intro">
+        <div class="two-col-intro__main">
+          <h2>Together With Parents, Building the Destination School District</h2>
+          <p>
+            This style guide documents the visual components and design patterns used across
+            CCSD web applications. All colors, typography, buttons, cards, and layouts are
+            sourced directly from <strong>ccsd.net</strong> for consistency across development teams.
+          </p>
+          <p>
+            Use the table of contents above to navigate to any component section. Every class
+            name and hex value shown matches what is live on ccsd.net.
+          </p>
+          <a class="button-7" href="/ask-ccsd/" target="_blank">Ask CCSD</a>
+          <a class="button-1" href="#sg-buttons">View Buttons</a>
+        </div>
+        <div class="two-col-intro__side">
+          <div class="img-ph" style="height: 220px; font-size: 0.8rem;">
+            <span style="color:rgba(255,255,255,.5);">Image Placeholder — 3:2</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mission box — exact inline style from ccsd.net/about -->
+      <div class="mission-box" style="margin-top: 32px;">
+        <h2>Our Mission</h2>
+        <p>All students progress in school and graduate prepared to succeed and contribute in a diverse global society.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       COLORS
+  ══════════════════════════════════════════ -->
+  <section id="sg-colors" class="sg-section sg-section--shaded">
+    <div class="wrap">
+      <h2 class="sg-title">Color Palette</h2>
+      <p class="sg-desc">CSS variables set in <code>:root</code> on every ccsd.net page via the Finalsite HSL color system.</p>
+
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch__color" style="background:#2D5B96;"></div>
+          <div class="swatch__info">
+            <span class="swatch__name">Primary Blue</span>
+            <span class="swatch__hex">--primary-color<br>#2D5B96</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#002B49;"></div>
+          <div class="swatch__info">
+            <span class="swatch__name">Secondary / Dark</span>
+            <span class="swatch__hex">--secondary-color<br>#002B49</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#F1AF1C;"></div>
+          <div class="swatch__info">
+            <span class="swatch__name">Tertiary / Gold</span>
+            <span class="swatch__hex">--tertiary-color<br>#F1AF1C</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#004E92;"></div>
+          <div class="swatch__info">
+            <span class="swatch__name">Blue Accent</span>
+            <span class="swatch__hex">#004E92</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#f0f5f9; border-bottom:1px solid #ddd;"></div>
+          <div class="swatch__info">
+            <span class="swatch__name">Light Blue BG</span>
+            <span class="swatch__hex">#f0f5f9</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#fdfbd5; border-bottom:1px solid #ddd;"></div>
+          <div class="swatch__info">
+            <span class="swatch__name">Cream</span>
+            <span class="swatch__hex">#fdfbd5</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#ca0d1d;"></div>
+          <div class="swatch__info">
+            <span class="swatch__name">Badge Red</span>
+            <span class="swatch__hex">#ca0d1d</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#ff944f;"></div>
+          <div class="swatch__info">
+            <span class="swatch__name">Badge Orange</span>
+            <span class="swatch__hex">#ff944f</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#0471bf;"></div>
+          <div class="swatch__info">
+            <span class="swatch__name">Badge Blue</span>
+            <span class="swatch__hex">#0471bf</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#449a73;"></div>
+          <div class="swatch__info">
+            <span class="swatch__name">Badge Green</span>
+            <span class="swatch__hex">#449a73</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#0d3a5d;"></div>
+          <div class="swatch__info">
+            <span class="swatch__name">Mission Box BG</span>
+            <span class="swatch__hex">#0d3a5d</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#333;"></div>
+          <div class="swatch__info">
+            <span class="swatch__name">Body Text</span>
+            <span class="swatch__hex">#333</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       TYPOGRAPHY
+  ══════════════════════════════════════════ -->
+  <section id="sg-typography" class="sg-section">
+    <div class="wrap">
+      <h2 class="sg-title">Typography</h2>
+      <p class="sg-desc">Body font: <strong>Roboto</strong> (var(--main-font)). Accent / heading font: <strong>Montserrat</strong> (var(--accent-font)). Font Awesome 6.5 for icons.</p>
+
+      <div class="type-row">
+        <div class="type-meta">h1 · Roboto 700 · 2.75rem · color: --secondary-color</div>
+        <h1 style="font-size:2.75rem;font-weight:700;color:var(--secondary-color);line-height:2.75rem;margin-bottom:10px;">Together With Parents</h1>
+      </div>
+
+      <div class="type-row">
+        <div class="type-meta">h2 · Roboto 700 · 2rem · capitalize · color: --secondary-color</div>
+        <h2 style="font-size:2rem;font-weight:700;color:var(--secondary-color);">Our Mission &amp; Values</h2>
+      </div>
+
+      <div class="type-row">
+        <div class="type-meta">h3 · Montserrat 700 · 1.5rem · color: #004E92</div>
+        <h3 style="font-family:var(--accent-font);font-size:1.5rem;font-weight:700;color:#004E92;">Operation: Destination District</h3>
+      </div>
+
+      <div class="type-row">
+        <div class="type-meta">h4 · Roboto 700 · 20px · color: --secondary-color (used in job-card)</div>
+        <h4 style="font-size:20px;font-weight:700;color:var(--secondary-color);">Infinite Campus Portal</h4>
+      </div>
+
+      <div class="type-row">
+        <div class="type-meta">Body · Roboto 400 · 0.95em / 16px · color: #333 · line-height: 1.75</div>
+        <p style="font-size:0.95em;color:#333;line-height:1.75;">CCSD is the fifth-largest school district in the nation, educating 280,000 students. We offer nationally recognized programs including Magnet Schools, Career and Technical Academies, and Advanced Placement programs.</p>
+      </div>
+
+      <div class="type-row" style="border-bottom:none;margin-bottom:0;">
+        <div class="type-meta">Small / Footer links · 14px · color: #cecece (on dark bg)</div>
+        <p style="font-size:14px;color:#cecece;background:var(--secondary-color);padding:10px;border-radius:4px;">Privacy Policy &nbsp;|&nbsp; Accessibility &nbsp;|&nbsp; Legal &nbsp;|&nbsp; Report a Website Issue</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       BUTTONS
+  ══════════════════════════════════════════ -->
+  <section id="sg-buttons" class="sg-section sg-section--shaded">
+    <div class="wrap">
+      <h2 class="sg-title">Buttons</h2>
+      <p class="sg-desc">All button styles from <code>ccsd.net/uploaded/themes/restore_default_25/main.css</code>. All use <code>border-radius: 60px</code>, <code>letter-spacing: 2px</code>, <code>text-transform: uppercase</code>, <code>font-size: 12px</code>.</p>
+
+      <div style="margin-bottom:24px;">
+        <span class="sg-label">button-1 — Primary (solid blue, hover: white/blue)</span>
+        <div><a class="button-1" href="#">button-1</a></div>
+        <code style="font-size:.75rem;color:#666;">border: var(--primary-color); background: var(--primary-color); color: #fff</code>
+      </div>
+
+      <div style="margin-bottom:24px;">
+        <span class="sg-label">button-2 — Primary Outline (transparent, hover: solid blue)</span>
+        <div><a class="button-2" href="#">button-2</a></div>
+        <code style="font-size:.75rem;color:#666;">border: var(--primary-color); background: transparent; color: var(--primary-color)</code>
+      </div>
+
+      <div style="margin-bottom:24px;">
+        <span class="sg-label">button-5 — Secondary / Dark Navy (solid navy, hover: white)</span>
+        <div><a class="button-5" href="#">button-5</a></div>
+        <code style="font-size:.75rem;color:#666;">border: var(--secondary-color); background: var(--secondary-color); color: #fff</code>
+      </div>
+
+      <div style="margin-bottom:24px;">
+        <span class="sg-label">button-6 — Secondary Outline (transparent, hover: solid navy)</span>
+        <div><a class="button-6" href="#">button-6</a></div>
+        <code style="font-size:.75rem;color:#666;">border: var(--secondary-color); background: transparent; color: #262626</code>
+      </div>
+
+      <div style="margin-bottom:24px;">
+        <span class="sg-label">button-7 — Gold / CTA (used for "Ask CCSD")</span>
+        <div><a class="button-7" href="#">button-7</a></div>
+        <code style="font-size:.75rem;color:#666;">border: #f1af1c; background: #f1af1c; color: var(--secondary-color)</code>
+      </div>
+
+      <div style="margin-bottom:24px;">
+        <span class="sg-label">button-3 — Black (solid black, hover: white)</span>
+        <div><a class="button-3" href="#">button-3</a></div>
+        <code style="font-size:.75rem;color:#666;">border: #171717; background: #171717; color: #fff</code>
+      </div>
+
+      <div style="margin-bottom:24px;">
+        <span class="sg-label">button-4 — Black Outline</span>
+        <div><a class="button-4" href="#">button-4</a></div>
+        <code style="font-size:.75rem;color:#666;">border: #171717; background: transparent; color: #171717</code>
+      </div>
+
+      <div style="margin-bottom:24px;">
+        <span class="sg-label">button-0 — Light Gray (default/neutral)</span>
+        <div><a class="button-0" href="#">button-0</a></div>
+        <code style="font-size:.75rem;color:#666;">border: #f0f5f9; background: #f0f5f9; color: #262626</code>
+      </div>
+
+      <div style="margin-bottom:24px; background:var(--secondary-color); padding:20px; border-radius:5px;">
+        <span class="sg-label" style="color:rgba(255,255,255,.5);">On dark background</span>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="button-7" href="#">button-7 (gold)</a>
+          <a class="button-1" href="#">button-1 (blue)</a>
+          <a class="button-0" href="#">button-0 (light)</a>
+        </div>
+      </div>
+
+      <div style="margin-bottom:24px;">
+        <span class="sg-label">fsStyleDefaultButton — used in Newsroom / CMS content blocks</span>
+        <div><button class="fsStyleDefaultButton">fsStyleDefaultButton</button></div>
+        <code style="font-size:.75rem;color:#666;">background: #2d5b96 !important; color: white !important; border-radius: 4px</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       CARDS
+  ══════════════════════════════════════════ -->
+  <section id="sg-cards" class="sg-section">
+    <div class="wrap">
+      <h2 class="sg-title">Cards</h2>
+      <p class="sg-desc">Card styles used across ccsd.net. The <code>.job-card</code> pattern is used on the Parents, Students, and Employees pages.</p>
+
+      <!-- Section tab nav (like ccsd.net/parents) -->
+      <div class="nav section-tabs" style="margin-bottom:32px;">
+        <a href="#" class="active">Tools</a>
+        <a href="#">Support</a>
+        <a href="#">Programs</a>
+        <a href="#">Resources</a>
+      </div>
+
+      <span class="sg-label">.job-card (default) — used in Tools section, background-color: #f0f5f9, border: 1px solid #ddd, border-radius: 5px</span>
+      <div class="three-col" style="margin-bottom:32px;">
+        <div class="job-card lg-4-card">
+          <div style="text-align:center;">
+            <i class="fa-solid fa-book fa-2x" style="color:var(--primary-color);margin-bottom:12px;"></i>
+            <h4>Canvas</h4>
+            <p>Canvas is CCSD's online classroom where teachers post lessons and assignments.</p>
+          </div>
+          <a class="button-1 job-card-btn" href="#" style="text-align:center;">View</a>
+        </div>
+        <div class="job-card lg-4-card">
+          <div style="text-align:center;">
+            <i class="fa-solid fa-graduation-cap fa-2x" style="color:var(--primary-color);margin-bottom:12px;"></i>
+            <h4>Infinite Campus</h4>
+            <p>View grades, attendance, schedules, and assignments for your student.</p>
+          </div>
+          <a class="button-1 job-card-btn" href="#" style="text-align:center;">View</a>
+        </div>
+        <div class="job-card lg-4-card">
+          <div style="text-align:center;">
+            <i class="fa-solid fa-bus fa-2x" style="color:var(--primary-color);margin-bottom:12px;"></i>
+            <h4>Transportation</h4>
+            <p>Find your student's bus route, stop location, and schedule information.</p>
+          </div>
+          <a class="button-1 job-card-btn" href="#" style="text-align:center;">View</a>
+        </div>
+      </div>
+
+      <span class="sg-label">.light-blue-card — text-align:center, min-height:500px, border-bottom: 1px dotted lightgrey on h4</span>
+      <div class="three-col" style="margin-bottom:32px;">
+        <div class="light-blue-card" style="margin:10px;">
+          <i class="fa-solid fa-user-group fa-2x" style="color:var(--primary-color);"></i>
+          <h4>Community Resources</h4>
+          <p>Support services and resources available for CCSD families across the Las Vegas Valley.</p>
+          <a class="button-1" href="#">Learn More</a>
+        </div>
+        <div class="light-blue-card" style="margin:10px;">
+          <i class="fa-solid fa-calendar fa-2x" style="color:var(--primary-color);"></i>
+          <h4>School Calendar</h4>
+          <p>View important dates, holidays, minimum days, and school year milestones.</p>
+          <a class="button-1" href="#">View Calendar</a>
+        </div>
+        <div class="light-blue-card" style="margin:10px;">
+          <i class="fa-solid fa-pen-to-square fa-2x" style="color:var(--primary-color);"></i>
+          <h4>Enrollment</h4>
+          <p>Register your child for school or transfer between CCSD schools.</p>
+          <a class="button-1" href="#">Enroll Now</a>
+        </div>
+      </div>
+
+      <!-- Cream / fdfbd5 card -->
+      <span class="sg-label">Cream box — background: #fdfbd5, border-radius: 5px</span>
+      <div style="background:#fdfbd5;border-radius:5px;padding:20px;max-width:600px;margin-bottom:32px;">
+        <p><strong>Did you know?</strong> CCSD educates 64% of all students in Nevada and works closely with business leaders to prepare students for a global economy.</p>
+      </div>
+
+      <!-- Left yellow accent -->
+      <span class="sg-label">.left-yellow — border-left: 4px solid #f1af1c</span>
+      <div class="left-yellow" style="margin-bottom:16px;background:var(--blue-light);padding:16px 16px 16px 20px;border-radius:0 5px 5px 0;">
+        <h4 style="color:var(--secondary-color);margin-bottom:4px;">Important Update</h4>
+        <p style="font-size:0.95em;color:#333;">Open Enrollment applications are now being accepted for the 2026–27 school year. Apply through the student portal by May 1.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       IMAGES
+  ══════════════════════════════════════════ -->
+  <section id="sg-images" class="sg-section sg-section--shaded">
+    <div class="wrap">
+      <h2 class="sg-title">Images &amp; Media</h2>
+      <p class="sg-desc">Images on ccsd.net are served from <code>resources.finalsite.net</code>. Use the <code>.img-border-radius</code> class for rounded corners on content images.</p>
+
+      <div class="img-grid" style="margin-bottom:32px;">
+        <figure>
+          <div class="img-ph" style="height:200px; border-radius:8px;">
+            <span>16:9 — Standard content image</span>
+          </div>
+          <figcaption>Standard content image. Used in two-column intro layouts. <code>.img-border-radius</code></figcaption>
+        </figure>
+        <figure>
+          <div class="img-ph" style="height:200px;border-radius:8px;background:linear-gradient(135deg,#002B49,#2D5B96);">
+            <span>1:1 — Avatar / thumbnail</span>
+          </div>
+          <figcaption>Staff headshot or thumbnail. Square ratio.</figcaption>
+        </figure>
+        <figure>
+          <div class="img-ph" style="height:200px;border-radius:8px;background:linear-gradient(135deg,#004E92,#449a73);">
+            <span>3:2 — Card image</span>
+          </div>
+          <figcaption>Card banner. Used inside <code>.job-card</code> or Newsroom cards.</figcaption>
+        </figure>
+      </div>
+
+      <!-- Font Awesome icon set -->
+      <span class="sg-label">Font Awesome 6.5 Icons (same CDN as ccsd.net)</span>
+      <div style="display:flex;flex-wrap:wrap;gap:20px;margin-top:10px;font-size:1.6rem;color:var(--primary-color);">
+        <i class="fa-solid fa-school" title="fa-school"></i>
+        <i class="fa-solid fa-graduation-cap" title="fa-graduation-cap"></i>
+        <i class="fa-solid fa-bus" title="fa-bus"></i>
+        <i class="fa-solid fa-book" title="fa-book"></i>
+        <i class="fa-solid fa-calendar" title="fa-calendar"></i>
+        <i class="fa-solid fa-user-group" title="fa-user-group"></i>
+        <i class="fa-solid fa-magnifying-glass" title="fa-magnifying-glass"></i>
+        <i class="fa-solid fa-envelope" title="fa-envelope"></i>
+        <i class="fa-solid fa-phone" title="fa-phone"></i>
+        <i class="fa-solid fa-location-dot" title="fa-location-dot"></i>
+        <i class="fa-solid fa-shield-halved" title="fa-shield-halved"></i>
+        <i class="fa-solid fa-bell" title="fa-bell"></i>
+        <i class="fa-solid fa-circle-info" title="fa-circle-info"></i>
+        <i class="fa-solid fa-triangle-exclamation" title="fa-triangle-exclamation"></i>
+        <i class="fa-solid fa-check-circle" title="fa-check-circle"></i>
+        <i class="fa-solid fa-pen-to-square" title="fa-pen-to-square"></i>
+        <i class="fa-solid fa-id-card" title="fa-id-card"></i>
+        <i class="fa-solid fa-utensils" title="fa-utensils"></i>
+        <i class="fa-solid fa-laptop" title="fa-laptop"></i>
+        <i class="fa-solid fa-heart" title="fa-heart"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       BADGES
+  ══════════════════════════════════════════ -->
+  <section id="sg-badges" class="sg-section">
+    <div class="wrap">
+      <h2 class="sg-title">Number Badges</h2>
+      <p class="sg-desc">From <code>.number-title</code> and <code>.badge-*</code> in ccsd.net CSS. Used to number steps, priorities, or categories. 36px circles, white text.</p>
+
+      <div style="display:flex;flex-direction:column;gap:16px;max-width:500px;">
+        <div class="number-title">
+          <div class="badge-circle badge-red">1</div>
+          <span style="font-size:1.1rem;font-weight:600;">Enrollment &amp; Registration</span>
+        </div>
+        <div class="number-title">
+          <div class="badge-circle badge-orange">2</div>
+          <span style="font-size:1.1rem;font-weight:600;">Student Health &amp; Safety</span>
+        </div>
+        <div class="number-title">
+          <div class="badge-circle badge-blue">3</div>
+          <span style="font-size:1.1rem;font-weight:600;">Academic Programs</span>
+        </div>
+        <div class="number-title">
+          <div class="badge-circle badge-green">4</div>
+          <span style="font-size:1.1rem;font-weight:600;">Family Engagement</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SOCIAL ICONS
+  ══════════════════════════════════════════ -->
+  <section id="sg-social" class="sg-section sg-section--shaded">
+    <div class="wrap">
+      <h2 class="sg-title">Social Media Icons</h2>
+      <p class="sg-desc">Exact CSS from ccsd.net: <code>width: 40px; height: 40px; background-color: #002b49; border-radius: 50%;</code> Used in the footer "Connect &amp; Share" section.</p>
+
+      <span class="sg-label">Default (dark navy — #002b49)</span>
+      <div style="display:flex;gap:10px;margin-bottom:24px;">
+        <a href="https://www.facebook.com/ClarkCountySchoolDistrict/" target="_blank" class="facebook-icon" aria-label="Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a href="https://x.com/ClarkCountySch" target="_blank" class="x-icon" aria-label="Twitter / X">
+          <i class="fa-brands fa-x-twitter"></i>
+        </a>
+        <a href="https://www.instagram.com/clarkcountysch/" target="_blank" class="instagram-icon" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://www.linkedin.com/company/clark-county-school-district" target="_blank" class="linkedin-icon" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a href="https://www.youtube.com/channel/UCb8dUIsat7U7lTjXYPFs_Ww" target="_blank" class="youtube-icon" aria-label="YouTube">
+          <i class="fa-brands fa-youtube"></i>
+        </a>
+      </div>
+
+      <span class="sg-label">On dark footer background</span>
+      <div style="background:var(--secondary-color);padding:20px;border-radius:5px;display:inline-flex;gap:10px;">
+        <a href="#" class="facebook-icon"  aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" class="x-icon"         aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" class="instagram-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="linkedin-icon"  aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" class="youtube-icon"   aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       TIMELINE
+  ══════════════════════════════════════════ -->
+  <section id="sg-timeline" class="sg-section">
+    <div class="wrap">
+      <h2 class="sg-title">Timeline</h2>
+      <p class="sg-desc">Exact CSS from the Cybersecurity timeline on ccsd.net. Center line: <code>background-color: #004E92; width: 6px;</code> Nodes: 20px circles.</p>
+
+      <div class="timeline">
+        <div class="timeline-item left">
+          <i class="fa-solid fa-flag"></i>
+          <h3>August 2026</h3>
+          <p>First day of the 2026–27 school year. All students report to their assigned schools.</p>
+        </div>
+        <div class="timeline-item right">
+          <i class="fa-solid fa-door-open"></i>
+          <h3>October 2026</h3>
+          <p>Open Enrollment window opens. Parents may request transfers outside their zoned school.</p>
+        </div>
+        <div class="timeline-item left">
+          <i class="fa-solid fa-snowflake"></i>
+          <h3>December 2026</h3>
+          <p>Winter break begins December 20. Administrative offices maintain limited hours.</p>
+        </div>
+        <div class="timeline-item right">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <h3>May 2027</h3>
+          <p>High school graduation ceremonies held across multiple venues in the Las Vegas Valley.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       FORMS
+  ══════════════════════════════════════════ -->
+  <section id="sg-forms" class="sg-section sg-section--shaded">
+    <div class="wrap">
+      <h2 class="sg-title">Forms &amp; Inputs</h2>
+      <p class="sg-desc">Standard HTML form controls styled to match ccsd.net. Use standard <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code> with <code>border: 1px solid #ddd; border-radius: 4px;</code></p>
+
+      <div style="display:flex;gap:40px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:260px;">
+          <div class="form-group">
+            <label class="form-label" for="fi-name">Full Name <span style="color:#ca0d1d;">*</span></label>
+            <input type="text" id="fi-name" placeholder="e.g. Maria Johnson" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fi-email">Email Address</label>
+            <input type="email" id="fi-email" placeholder="email@ccsd.net" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fi-school">School Level</label>
+            <select id="fi-school">
+              <option value="">Select a level…</option>
+              <option>Elementary (K–5)</option>
+              <option>Middle School (6–8)</option>
+              <option>High School (9–12)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fi-notes">Notes</label>
+            <textarea id="fi-notes" placeholder="Add any relevant information…"></textarea>
+          </div>
+          <button class="button-1">Submit</button>
+          <a class="button-7" href="#" style="margin-left:8px;">Cancel</a>
+        </div>
+
+        <div style="flex:1;min-width:260px;">
+          <!-- Search bar -->
+          <div class="form-group">
+            <label class="form-label" for="fi-search">Search (border-radius: 60px)</label>
+            <div class="search-wrap">
+              <input type="search" id="fi-search" placeholder="Search schools, resources, staff…" />
+              <button class="search-btn" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+            <small style="color:#888;font-size:.75rem;">Popular: Infinite Campus · Bell Schedules · Lunch Menus</small>
+          </div>
+
+          <!-- Checkboxes -->
+          <div class="form-group">
+            <label class="form-label">Notifications</label>
+            <label class="check-row"><input type="checkbox" checked /> Receive email notifications</label>
+            <label class="check-row"><input type="checkbox" /> Receive SMS alerts</label>
+            <label class="check-row"><input type="checkbox" /> Subscribe to newsletter</label>
+          </div>
+
+          <!-- Radio -->
+          <div class="form-group">
+            <label class="form-label">Role</label>
+            <label class="check-row"><input type="radio" name="role" checked /> Parent / Guardian</label>
+            <label class="check-row"><input type="radio" name="role" /> Student</label>
+            <label class="check-row"><input type="radio" name="role" /> CCSD Staff</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       ACCORDION
+  ══════════════════════════════════════════ -->
+  <section id="sg-accordion" class="sg-section">
+    <div class="wrap">
+      <h2 class="sg-title">Accordion</h2>
+      <p class="sg-desc">Used on ccsd.net/about for Diverse Community, Academic Excellence, and Community Services sections.</p>
+
+      <div class="accordion-wrap" style="max-width:700px;">
+        <div class="accordion-item open">
+          <button class="accordion-trigger" onclick="this.closest('.accordion-item').classList.toggle('open')">
+            Diverse Community
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="accordion-body">
+            CCSD serves a diverse population of more than 280,000 students from over 160 countries, speaking more than 130 languages. Our schools reflect the rich cultural fabric of the Las Vegas Valley.
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" onclick="this.closest('.accordion-item').classList.toggle('open')">
+            Academic Excellence
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="accordion-body">
+            CCSD offers nationally recognized programs including Advanced Placement, International Baccalaureate, Magnet Schools, and Career and Technical Education academies preparing students for college and career success.
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" onclick="this.closest('.accordion-item').classList.toggle('open')">
+            Community Services
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="accordion-body">
+            CCSD partners with local businesses, non-profits, and government agencies to provide wraparound services for students and families, including mental health support, food assistance, and legal resources.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       NAV PATTERNS
+  ══════════════════════════════════════════ -->
+  <section id="sg-nav-patterns" class="sg-section sg-section--shaded">
+    <div class="wrap">
+      <h2 class="sg-title">Navigation Patterns</h2>
+      <p class="sg-desc">In-page tab navigation (used on ccsd.net/parents) and other page navigation patterns.</p>
+
+      <span class="sg-label">Section tabs — from ccsd.net/parents (Tools / Support / Programs / Resources)</span>
+      <div class="nav section-tabs" style="max-width:500px;margin-bottom:32px;">
+        <a href="#" class="active">Tools</a>
+        <a href="#">Support</a>
+        <a href="#">Programs</a>
+        <a href="#">Resources</a>
+      </div>
+
+      <span class="sg-label">Utility nav links (header bar style)</span>
+      <div style="background:var(--primary-color);padding:12px 20px;border-radius:5px;display:inline-flex;gap:8px;margin-bottom:24px;">
+        <a class="button-0" href="#" style="padding:6px 14px;font-size:11px;border-radius:60px;letter-spacing:1.5px;"><i class="fa-solid fa-school" style="margin-right:5px;"></i>Enroll</a>
+        <a class="button-0" href="#" style="padding:6px 14px;font-size:11px;border-radius:60px;letter-spacing:1.5px;"><i class="fa-solid fa-users" style="margin-right:5px;"></i>Parents</a>
+        <a class="button-0" href="#" style="padding:6px 14px;font-size:11px;border-radius:60px;letter-spacing:1.5px;"><i class="fa-solid fa-book" style="margin-right:5px;"></i>Students</a>
+      </div>
+
+      <span class="sg-label">Livestream / Announcement box — background: #F5FBFF, border: 1px solid #ddd</span>
+      <div style="text-align:center;background-color:#F5FBFF;color:#1771b7;border:1px solid #ddd;padding:20px 40px;border-radius:5px;max-width:500px;">
+        <i class="fa-solid fa-circle-play fa-2x" style="margin-bottom:8px;"></i>
+        <p style="font-weight:600;">Board Meeting — Live Stream</p>
+        <p style="font-size:0.9em;">Watch the Board of School Trustees meeting live every second Thursday.</p>
+        <a class="button-1" href="#" style="margin-top:10px;display:inline-block;">Watch Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       FOOTER — mirrors ccsd.net footer
+  ══════════════════════════════════════════ -->
+  <footer id="fsFooter" class="fsFooter">
+    <div class="footer-inner">
+
+      <!-- Logo + Address (footer-logo + footer-address sections) -->
+      <div>
+        <div class="footer-logo">
+          <img
+            alt="Clark County School District"
+            src="https://resources.finalsite.net/images/f_auto,q_auto/v1767801228/ccsdnet/r08p1uzjqujbmeyg2a7g/WeAreCCSD_DestinationDistrict_OneLine_Vertical_White.png"
+            style="width:180px;height:auto;"
+          />
+        </div>
+        <div class="footer-address">
+          <p>5100 W Sahara Ave.</p>
+          <p>Las Vegas, NV 89146</p>
+          <p><a href="tel:702-799-CCSD">702-799-CCSD</a></p>
+        </div>
+      </div>
+
+      <!-- Useful Links -->
+      <div class="footer-col">
+        <h3>Useful Links</h3>
+        <ul class="useful-links">
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact-us" target="_blank">Ask CCSD</a></li>
+          <li><a href="/calendars">Calendars</a></li>
+          <li><a href="/community">Community</a></li>
+          <li><a href="/employees">Employees</a></li>
+          <li><a href="/enroll">Enroll</a></li>
+          <li><a href="/ccsd-infinite-campus">Infinite Campus</a></li>
+          <li><a href="/legal">Legal</a></li>
+          <li><a href="/parents">Parents</a></li>
+          <li><a href="/schools">Schools</a></li>
+          <li><a href="/students">Students</a></li>
+          <li><a href="/careers-menu">Careers</a></li>
+          <li><a href="/zoning">Zoning</a></li>
+        </ul>
+      </div>
+
+      <!-- Connect & Share -->
+      <div class="footer-col">
+        <h3>Connect &amp; Share</h3>
+        <nav aria-label="social media">
+          <div class="connect-share">
+            <a href="https://www.facebook.com/ClarkCountySchoolDistrict/" target="_blank" class="facebook-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://x.com/ClarkCountySch" target="_blank" class="x-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://www.instagram.com/clarkcountysch/" target="_blank" class="instagram-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/company/clark-county-school-district" target="_blank" class="linkedin-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://www.youtube.com/channel/UCb8dUIsat7U7lTjXYPFs_Ww" target="_blank" class="youtube-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </nav>
+      </div>
+
+    </div><!-- /.footer-inner -->
+
+    <!-- footer-utility nav -->
+    <nav class="footer-utility">
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/legal/accessibility-statement">Accessibility</a>
+      <a href="/legal">Legal</a>
+      <a href="/contact-webmaster">Report a Website Issue</a>
+    </nav>
+
+  </footer>
+
+</body>
+</html>
